@@ -227,19 +227,18 @@ __HAL_DMA_DISABLE_IT(&hdma_usart1_rx, DMA_IT_HT);
 
     if (line_ok)
     {
-			uint8_t n = strlen((char*)uart_rx);
         line_ok = 0;
-				
+
         if (line[0] != '$')//写
         {
-					
             Flash_Erase(0x000000);
-            Flash_Write(0x000000, line, n);
+            Flash_Write(0x000000, line, line_len + 1);
         }
         else if (line[0] == '$')//读
         {
-            Flash_Read(0x000000, line, 50);
-						HAL_UART_Transmit_DMA(&huart1, out, n);
+            Flash_Read(0x000000, out, 50);
+            out[49] = '\0';
+            HAL_UART_Transmit_DMA(&huart1, out, strlen((char *)out));
         }
         line_len = 0;
     }

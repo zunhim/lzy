@@ -112,6 +112,10 @@ HAL_CAN_ActivateNotification(&hcan, CAN_IT_RX_FIFO0_MSG_PENDING);
   /* USER CODE BEGIN WHILE */
   while (1)
   {
+		if(HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_0) == GPIO_PIN_SET){
+			may_press = 0;
+			send_done = 1;		/* 松手后才允许下一次按键 */
+		}
 		if(HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_0) == GPIO_PIN_RESET && may_press == 0 && send_done == 1){
 			may_press = 1;
 			last_time =HAL_GetTick(); 
@@ -128,7 +132,6 @@ HAL_CAN_ActivateNotification(&hcan, CAN_IT_RX_FIFO0_MSG_PENDING);
 		if(led_mode == 1){
 			HAL_Delay(250);//好像开定时器好一点，但是已经力竭了
 			HAL_GPIO_TogglePin(GPIOB, GPIO_PIN_0);
-			send_done = 0;	
 		}
 		
 	
@@ -265,7 +268,6 @@ void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
         if (rx.StdId == 0x000 && data == 1)
         {
 					led_mode ^= 1;
-					send_done = 1;
         }
 }
 /* USER CODE END 4 */
