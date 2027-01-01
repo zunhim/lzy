@@ -114,7 +114,7 @@ HAL_CAN_ActivateNotification(&hcan, CAN_IT_RX_FIFO0_MSG_PENDING);
   {
 		if(HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_0) == GPIO_PIN_SET){
 			may_press = 0;
-			send_done = 1;		/* 松手后才允许下一次按键 */
+			send_done = 1;
 		}
 		if(HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_0) == GPIO_PIN_RESET && may_press == 0 && send_done == 1){
 			may_press = 1;
